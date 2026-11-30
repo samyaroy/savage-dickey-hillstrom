@@ -1,4 +1,4 @@
-# Run from this folder: Rscript --vanilla reproduce.R
+# Run from this folder: Rscript --vanilla main_script.R
 # Uses only libraries bundled with R.
 dir.create("output", showWarnings = FALSE)
 

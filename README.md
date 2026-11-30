@@ -9,10 +9,10 @@ How can two ways of expressing equal purchase rates give Bayes factors of 2.7 an
 Download and extract this repository, open a terminal in its root directory and run
 
 ```sh
-Rscript --vanilla reproduce.R
+Rscript --vanilla main_script.R
 ```
 
-In RStudio, open the repository directory as your working directory and run `source("reproduce.R")`. The script uses only packages bundled with R. It works offline, reads the two rows in [data/counts.csv](data/counts.csv) and writes four files to `output/`. Rerunning it replaces those outputs. It prints the Bayes factors and checks all ten rounded values against Table 1. Tested with R 4.5.0 on Linux.
+In RStudio, open the repository directory as your working directory and run `source("main_script.R")`. The script uses only packages bundled with R. It works offline, reads the two rows in [data/counts.csv](data/counts.csv) and writes four files to `output/`. Rerunning it replaces those outputs. It prints the Bayes factors and checks all ten rounded values against Table 1. Tested with R 4.5.0 on Linux.
 
 ## Figure 1 · One diagonal, two neighbourhoods
 
