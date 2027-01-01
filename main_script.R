@@ -80,3 +80,17 @@ stopifnot(round(results$uniform[1], 1) == 2.7,
           round(results$uniform[2], 1) == 7.4,
           all(round(results$uniform[3:5]) == c(21, 62, 185)),
           all(round(results$sensitivity) == c(267, 186, 139, 111, 93)))
+
+
+# Section 6: sharp bounds for BF01, the reciprocal of Table 1's BF10.
+# With successes and failures, the diagonal likelihood vanishes at both ends.
+stopifnot(sum(x) > 0, sum(failures) > 0)
+p_hat <- sum(x) / sum(d$customers)
+log_peak <- sum(x) * log(p_hat) + sum(failures) * log1p(-p_hat)
+# Independent uniform priors under M1. Binomial coefficients cancel as above.
+log_m1_uniform <- sum(lbeta(x + 1, failures + 1))
+bf01_sup <- exp(log_peak - log_m1_uniform)
+stopifnot(round(bf01_sup, 2) == 359.03,
+          all(1 / results$uniform < bf01_sup))
+cat(sprintf("Section 6 (uniform priors): p_hat = %.10f, inf BF01 = 0, sup BF01 = %.8f\n",
+            p_hat, bf01_sup))
