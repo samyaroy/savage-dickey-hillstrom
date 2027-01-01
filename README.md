@@ -46,3 +46,18 @@ For each column, the script computes $BF_{10}=m_1(x)/m_0(x)$ using log beta func
 | Beta(1, 199) | 267 | 186 | 139 | 111 | 93 |
 
 The second row is a sensitivity check with a prior mean of 0.5%. The endpoint ordering reverses, while all ten comparisons favour a campaign effect.
+
+## Section 6 · Sensitivity bounds under uniform priors
+
+The same run prints the pooled rate and checks the upper bound against 359.03. Section 6 uses $BF_{01}=m_0(x)/m_1(x)$, the reciprocal of the quantity in Table 1. The bounds allow all smooth positive weights with integrable reciprocals, beyond the five Box–Cox examples.
+
+Under independent uniform priors, conditioning on $h=(p_1-p_2)g(p_2)=0$ gives the common rate a density proportional to $1/g(p)$. Taking $g(p)=(p-t)^2+\varepsilon^2$ concentrates this density at any $t\in[0,1]$ as $\varepsilon$ decreases to zero. The null marginal likelihood averages the continuous diagonal likelihood, so it can approach either extreme.
+
+With 311 purchases among 42,693 customers, the likelihood vanishes at both endpoints and peaks at $\hat p=311/42693$. Cancelling the common binomial coefficients gives
+
+$$
+\inf_g BF_{01}(g)=0,\qquad
+\sup_g BF_{01}(g)=\frac{\hat p^{311}(1-\hat p)^{42382}}{B(190,21199)B(123,21185)}\approx359.03.
+$$
+
+Both limits can be approached arbitrarily closely. Neither is attained by a smooth, strictly positive induced density. The script evaluates the ratio on the log scale to avoid underflow.
